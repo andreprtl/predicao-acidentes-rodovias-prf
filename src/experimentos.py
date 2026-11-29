@@ -99,8 +99,9 @@ def etapa_temporal(X, y, anos, cat, num):
 def etapa_espacial(X, y, uf, cat, num, partes=5):
     """Validação por grupos de UF: em cada rodada, alguns estados inteiros ficam fora do treino.
 
-    O modelo precisa prever sinistros de estados que nunca viu (a UF e a BR dessas linhas são
-    categorias desconhecidas e só a latitude e a longitude ainda dão pistas do local).
+    O modelo precisa prever sinistros de estados que nunca viu: a UF dessas linhas é uma categoria
+    desconhecida, e a latitude e a longitude caem em regiões fora do treino. A BR só fica
+    desconhecida se não passar por nenhum estado do treino (a BR-116, por exemplo, cruza vários).
     """
     print(f"\n[espacial] {partes} rodadas, estados inteiros fora do treino", flush=True)
     cv = GroupKFold(n_splits=partes)
